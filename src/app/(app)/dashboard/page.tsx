@@ -20,7 +20,7 @@ export default function DashboardPage() {
                 </SelectTrigger>
                 <SelectContent>
                     <SelectItem value="flmc">First Lithonia (FLMC)</SelectItem>
-                    <SelectItem value="famc">First Atlanta (FAMC)</SelectItem>
+                    <SelectItem value="famc">First Austell (FAMC)</SelectItem>
                 </SelectContent>
             </Select>
             <DatePickerWithRange />
