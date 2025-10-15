@@ -13,13 +13,6 @@ import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import {
   Table,
   TableBody,
   TableCell,
@@ -28,8 +21,6 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { PlusCircle, Trash2, Save } from "lucide-react"
-
-const vendors = ["Medline", "McKesson", "Staples"]
 
 export default function CreateOrderForm() {
   const [items, setItems] = useState([{ id: 1, name: "", quantity: 1 }])
@@ -54,18 +45,7 @@ export default function CreateOrderForm() {
         <div className="grid md:grid-cols-2 gap-6">
           <div className="grid gap-2">
             <Label htmlFor="vendor">Vendor</Label>
-            <Select>
-              <SelectTrigger id="vendor" aria-label="Select vendor">
-                <SelectValue placeholder="Select a vendor..." />
-              </SelectTrigger>
-              <SelectContent>
-                {vendors.map((vendor) => (
-                  <SelectItem key={vendor} value={vendor}>
-                    {vendor}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <Input id="vendor" placeholder="Enter vendor name" />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="order-number">Purchase Order #</Label>
