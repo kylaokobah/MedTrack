@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { PlusCircle, File } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import PageHeader from "@/components/shared/page-header"
@@ -15,11 +16,13 @@ export default function OrdersPage() {
                 Export
                 </span>
             </Button>
-            <Button size="sm" className="h-8 gap-1">
+            <Button size="sm" asChild className="h-8 gap-1">
+              <Link href="/orders/create">
                 <PlusCircle className="h-3.5 w-3.5" />
                 <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
                 Create Order
                 </span>
+              </Link>
             </Button>
         </div>
       </PageHeader>

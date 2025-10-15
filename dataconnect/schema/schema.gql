@@ -1,0 +1,53 @@
+type MedicalCenter @table {
+  name: String!
+  code: String!
+}
+
+type Vendor @table {
+  name: String!
+}
+
+type Order @table {
+  medicalCenter: MedicalCenter!
+  vendor: Vendor!
+  orderNumber: String!
+  orderedAt: Timestamp!
+  status: String!
+  notes: String
+}
+
+type OrderItem @table {
+  order: Order!
+  itemName: String!
+  qtyOrdered: Int!
+  qtyReceived: Int!
+  sku: String
+}
+
+type Package @table {
+  medicalCenter: MedicalCenter!
+  vendor: Vendor!
+  receivedByName: String!
+  receivedAt: Timestamp!
+  trackingNumber: String!
+  order: Order
+  notes: String
+}
+
+type PackageItem @table {
+  package: Package!
+  itemName: String!
+  qtyReceived: Int!
+  orderItem: OrderItem
+  sku: String
+}
+
+type Request @table {
+  medicalCenter: MedicalCenter!
+  requestedByName: String!
+  requestedAt: Timestamp!
+  priority: String!
+  status: String!
+  description: String!
+  neededBy: Timestamp
+}

@@ -1,4 +1,7 @@
+'use client'
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   Bell,
   Home,
@@ -9,7 +12,8 @@ import {
   LineChart,
   Users,
   Search,
-  PanelLeft
+  PanelLeft,
+  PlusCircle
 } from 'lucide-react';
 import Image from 'next/image';
 
@@ -34,8 +38,31 @@ import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
+
+const MobileNavLink = ({ href, icon, label }: { href: string; icon: React.ReactNode; label: string }) => {
+    const pathname = usePathname();
+    const isActive = pathname === href || (href !== '/dashboard' && pathname.startsWith(href));
+
+    return (
+        <Link
+            href={href}
+            className={`flex items-center gap-4 px-2.5 ${isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+        >
+            {icon}
+            {label}
+        </Link>
+    );
+};
+
 export default function AppHeader() {
   const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
+  const navLinks = [
+    { href: '/dashboard', icon: <Home className="h-5 w-5" />, label: 'Dashboard' },
+    { href: '/orders', icon: <PackageSearch className="h-5 w-5" />, label: 'Orders' },
+    { href: '/packages/log', icon: <Package className="h-5 w-5" />, label: 'Log Package' },
+    { href: '/requests', icon: <ClipboardList className="h-5 w-5" />, label: 'Requests' },
+    { href: '/alerts', icon: <Bell className="h-5 w-5" />, label: 'Alerts' },
+  ];
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
@@ -55,41 +82,7 @@ export default function AppHeader() {
               <Package2 className="h-5 w-5 transition-all group-hover:scale-110" />
               <span className="sr-only">MedTrack</span>
             </Link>
-            <Link
-              href="/dashboard"
-              className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
-            >
-              <Home className="h-5 w-5" />
-              Dashboard
-            </Link>
-            <Link
-              href="/orders"
-              className="flex items-center gap-4 px-2.5 text-foreground"
-            >
-              <PackageSearch className="h-5 w-5" />
-              Orders
-            </Link>
-            <Link
-              href="/packages/log"
-              className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
-            >
-              <Package className="h-5 w-5" />
-              Packages
-            </Link>
-            <Link
-              href="/requests"
-              className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
-            >
-              <ClipboardList className="h-5 w-5" />
-              Requests
-            </Link>
-            <Link
-              href="/alerts"
-              className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
-            >
-              <Bell className="h-5 w-5" />
-              Alerts
-            </Link>
+            {navLinks.map(link => <MobileNavLink key={link.href} {...link} />)}
           </nav>
         </SheetContent>
       </Sheet>
