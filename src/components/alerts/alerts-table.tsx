@@ -1,4 +1,5 @@
 import type { Alert } from "@/lib/types"
+import Link from "next/link"
 import {
   Table,
   TableBody,
@@ -77,7 +78,9 @@ export default function AlertsTable({ alerts }: { alerts: Alert[] }) {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                            <DropdownMenuItem>View Order</DropdownMenuItem>
+                            <DropdownMenuItem asChild>
+                                <Link href={`/orders/${alert.orderId}`}>View Order</Link>
+                            </DropdownMenuItem>
                             <DropdownMenuItem>Mark as Resolved</DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
