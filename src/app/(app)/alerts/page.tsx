@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/dialog';
 import { summarizeAlertsForDigest } from '@/ai/flows/summarize-alerts-for-digest';
 import { useToast } from '@/hooks/use-toast';
+import type { Alert } from '@/lib/types';
 
 export default function AlertsPage() {
   const [isDigestOpen, setIsDigestOpen] = useState(false);
@@ -27,11 +28,15 @@ export default function AlertsPage() {
     setIsLoading(true);
     setIsDigestOpen(true);
     try {
-      const openAlerts = alerts.filter(a => a.status === 'Open');
+      const openAlerts: Pick<Alert, 'id' | 'message' | 'createdAt'>[] = alerts
+        .filter(a => a.status === 'Open')
+        .map(({ id, message, createdAt }) => ({ id, message, createdAt }));
+
       if (openAlerts.length === 0) {
         setDigestSummary('There are no open alerts to summarize.');
         return;
       }
+      
       const result = await summarizeAlertsForDigest({ alerts: openAlerts });
       setDigestSummary(result.summary);
     } catch (error) {
