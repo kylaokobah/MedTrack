@@ -1,4 +1,5 @@
 import type { Order } from "@/lib/types"
+import Link from "next/link"
 import {
   Table,
   TableBody,
@@ -98,7 +99,9 @@ export default function OrdersTable({ orders }: { orders: Order[] }) {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                      <DropdownMenuItem>View Details</DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Link href={`/orders/${order.id}`}>View Details</Link>
+                      </DropdownMenuItem>
                       <DropdownMenuItem>Edit</DropdownMenuItem>
                       <DropdownMenuItem>Delete</DropdownMenuItem>
                     </DropdownMenuContent>
