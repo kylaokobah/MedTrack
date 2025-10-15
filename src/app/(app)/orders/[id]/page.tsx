@@ -1,3 +1,5 @@
+'use client';
+
 import PageHeader from "@/components/shared/page-header";
 import { orders } from "@/lib/data";
 import { notFound } from "next/navigation";
@@ -36,11 +38,15 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
         notFound();
     }
 
+    const handlePrint = () => {
+        window.print();
+    }
+
     return (
         <div className="flex flex-col gap-8">
             <PageHeader title={`Order ${order.orderNumber}`}>
                 <div className="flex items-center gap-2">
-                    <Button variant="outline">
+                    <Button variant="outline" onClick={handlePrint}>
                         <Printer className="mr-2 h-4 w-4" />
                         Print
                     </Button>
