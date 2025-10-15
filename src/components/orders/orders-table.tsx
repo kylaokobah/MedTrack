@@ -102,8 +102,8 @@ export default function OrdersTable({ orders }: { orders: Order[] }) {
                       <DropdownMenuItem asChild>
                         <Link href={`/orders/${order.id}`}>View Details</Link>
                       </DropdownMenuItem>
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
-                      <DropdownMenuItem>Delete</DropdownMenuItem>
+                      <DropdownMenuItem disabled>Edit</DropdownMenuItem>
+                      <DropdownMenuItem disabled>Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
